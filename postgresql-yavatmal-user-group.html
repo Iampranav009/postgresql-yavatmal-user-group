@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PostgreSQL Yavatmal User Group</title>
+<meta name="description" content="A proposed public PostgreSQL user group in Yavatmal, Maharashtra, India — open to anyone interested in PostgreSQL and related technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaf0f5; --ink:#142433; --muted:#52687a;
+  --line:#d3dee7; --blue:#336791; --blue-deep:#1d4e6e; --blue-soft:#dceaf3; --accent:#e8a33d;
+  --chip:#eef4f8; --shadow:0 18px 45px rgba(20,52,78,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1620;--surface:#122230;--surface2:#162a3d;--ink:#edf4f9;--muted:#a9bdcc;--line:#263f54;--blue:#7fb3d5;--blue-deep:#a8cde6;--blue-soft:#1b344a;--accent:#f0b65a;--chip:#182f44;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* top strip */
+.topbar{border-bottom:1px solid var(--line);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em}
+.mark{width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;flex:none}
+@media(prefers-color-scheme:dark){.mark{background:#336791}}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border-radius:8px;min-height:38px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--chip);color:var(--ink)}
+
+/* hero */
+.hero{padding-top:56px;padding-bottom:44px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 14px}
+h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(38px,6.5vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px;max-width:14ch}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:62ch;margin:0 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:start}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 22px;box-shadow:var(--shadow)}
+.facts div{padding:15px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.facts dd{margin:0;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.pills li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--blue);color:#fff}
+@media(prefers-color-scheme:dark){.btn-primary{background:#336791;color:#fff}}
+.btn-primary:hover{background:var(--blue-deep)}
+@media(prefers-color-scheme:dark){.btn-primary:hover{background:#2a587c}}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* sections */
+section{padding-top:40px;padding-bottom:40px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:14px}
+h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(27px,4vw,36px);letter-spacing:-.01em;margin:0}
+.sec-intro{color:var(--muted);max-width:66ch;margin:6px 0 26px;font-size:16.5px}
+.rule{height:1px;background:var(--line);margin:0}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.principle{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.principle h3{margin:0 0 8px;font-size:17px}
+.principle p{margin:0;color:var(--muted);font-size:15px}
+.principle .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);font-weight:600;display:block;margin-bottom:12px}
+
+/* organizers */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.avatar{width:58px;height:58px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-family:"Newsreader",serif;font-weight:700;font-size:21px;margin-bottom:16px}
+.person h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.role{color:var(--blue);font-weight:600;font-size:14px;margin:3px 0 18px}
+.contact{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.contact a{display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:13.5px;word-break:break-all;background:var(--bg)}
+.contact a:hover{border-color:var(--blue);color:var(--blue)}
+.contact svg{flex:none;color:var(--muted)}
+.copy-row{display:flex;gap:8px}
+.copy-row a{flex:1}
+.copy-btn{flex:none;min-height:40px;min-width:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.copy-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* talk / conduct / sponsors */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.panel h3{margin:0 0 10px;font-size:18px}
+.panel p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.panel p:last-child{margin-bottom:0}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
+.topics li{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--chip);border-radius:7px;padding:6px 10px}
+.sponsor-state{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14.5px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--surface);margin-top:24px}
+footer .wrap{padding-top:30px;padding-bottom:38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0;color:var(--muted);font-size:14px;max-width:58ch}
+footer .foot-brand{font-weight:700;color:var(--ink);margin-bottom:6px}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+
+@media(max-width:820px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  .hero{padding-top:38px;padding-bottom:30px}
+  .contact a{font-size:12.5px;padding:8px 10px}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">Pg</div>
+      <div>PostgreSQL Yavatmal<small>User Group · Yavatmal, Maharashtra, India</small></div>
+    </div>
+    <nav aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#talks">Talks</a>
+      <a href="#conduct">Code of Conduct</a>
+      <a href="#sponsors">Sponsors</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Proposed recognised user group</p>
+        <h1>PostgreSQL, <em>from Yavatmal.</em></h1>
+        <p class="lede">A public user group for people in and around Yavatmal who use, build on, or want to learn PostgreSQL — and the technology around it. Open to anyone, whether you run Postgres in production or are writing your first query.</p>
+        <ul class="pills">
+          <li>Open to anyone</li>
+          <li>PostgreSQL &amp; related tech</li>
+          <li>Talk proposals welcome</li>
+          <li>Code of Conduct in place</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:pranavshindeji5001@gmail.com?subject=PostgreSQL%20Yavatmal%20User%20Group">Contact the organizer</a>
+          <a class="btn btn-ghost" href="#talks">Propose a talk</a>
+        </div>
+      </div>
+      <dl class="facts" aria-label="Group facts">
+        <div><dt>Group</dt><dd>PostgreSQL Yavatmal User Group</dd></div>
+        <div><dt>Location</dt><dd>Yavatmal, Maharashtra, India</dd></div>
+        <div><dt>Membership</dt><dd>Public — open to anyone</dd></div>
+        <div><dt>Focus</dt><dd>PostgreSQL &amp; related technology</dd></div>
+        <div><dt>Events</dt><dd>At least one event every two calendar years</dd></div>
+        <div><dt>Sponsors</dt><dd>None currently</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="about" class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About the group</h2></div>
+    <p class="sec-intro">The PostgreSQL Yavatmal User Group is a proposed public community group bringing together developers, students, DBAs, and curious builders from Yavatmal and the wider Vidarbha region around one shared interest: PostgreSQL.</p>
+    <div class="principles">
+      <article class="principle">
+        <span class="tag">Public &amp; open</span>
+        <h3>Anyone can take part</h3>
+        <p>Membership and participation are open to anyone interested in PostgreSQL — no employer, institution, or experience level required.</p>
+      </article>
+      <article class="principle">
+        <span class="tag">Focused</span>
+        <h3>PostgreSQL first</h3>
+        <p>Our subject is PostgreSQL and related technology: querying, indexing, performance, replication, extensions, tooling, and running Postgres well in real applications.</p>
+      </article>
+      <article class="principle">
+        <span class="tag">Community-led</span>
+        <h3>Talks from the community</h3>
+        <p>Talk proposals are welcome from anyone. If you have something you have built, learned, or figured out with PostgreSQL, we would like to hear it.</p>
+      </article>
+      <article class="principle">
+        <span class="tag">Regular</span>
+        <h3>Events on a steady cadence</h3>
+        <p>The group commits to holding at least one event every two calendar years, with details announced on this page as they are confirmed.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="organizers" class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Organizers</h2></div>
+    <p class="sec-intro">The group is organized by three people. Reach any of us by email, or connect on LinkedIn.</p>
+    <div class="people">
+
+      <article class="person">
+        <div class="avatar" aria-hidden="true">PS</div>
+        <h3>Pranav Shinde</h3>
+        <p class="role">Organizer / Host</p>
+        <div class="contact">
+          <div class="copy-row">
+            <a href="mailto:pranavshindeji5001@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              pranavshindeji5001@gmail.com
+            </a>
+            <button class="copy-btn" type="button" data-copy="pranavshindeji5001@gmail.com" aria-label="Copy Pranav Shinde's email">Copy</button>
+          </div>
+          <a href="https://www.linkedin.com/in/iampranav009/" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            linkedin.com/in/iampranav009
+          </a>
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="avatar" aria-hidden="true">TD</div>
+        <h3>Tushar Dagwar</h3>
+        <p class="role">Event Management Lead</p>
+        <div class="contact">
+          <div class="copy-row">
+            <a href="mailto:tusharcore18@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              tusharcore18@gmail.com
+            </a>
+            <button class="copy-btn" type="button" data-copy="tusharcore18@gmail.com" aria-label="Copy Tushar Dagwar's email">Copy</button>
+          </div>
+          <a href="https://www.linkedin.com/in/tushar-vinod-dagwar" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            linkedin.com/in/tushar-vinod-dagwar
+          </a>
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="avatar" aria-hidden="true">PU</div>
+        <h3>Purvesh Upasani</h3>
+        <p class="role">Technical Lead</p>
+        <div class="contact">
+          <div class="copy-row">
+            <a href="mailto:purvesh70.upasni@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              purvesh70.upasni@gmail.com
+            </a>
+            <button class="copy-btn" type="button" data-copy="purvesh70.upasni@gmail.com" aria-label="Copy Purvesh Upasani's email">Copy</button>
+          </div>
+          <a href="https://www.linkedin.com/in/purvesh-upasani-b8867237b" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            linkedin.com/in/purvesh-upasani-b8867237b
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="talks" class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Talks &amp; events</h2></div>
+    <p class="sec-intro">Talk proposals are welcome from anyone — first-time speakers included. Send a title and a few lines about what you would cover, and the organizers will get back to you.</p>
+    <div class="split">
+      <div class="panel">
+        <h3>Propose a talk</h3>
+        <p>Topics we would love to hear about include, but are not limited to:</p>
+        <ul class="topics">
+          <li>query tuning</li><li>indexing</li><li>JSONB</li><li>replication</li>
+          <li>extensions</li><li>backups &amp; recovery</li><li>Postgres in production</li>
+          <li>migrations</li><li>full-text search</li><li>getting started</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:pranavshindeji5001@gmail.com?subject=Talk%20proposal%20%E2%80%94%20PostgreSQL%20Yavatmal%20User%20Group&amp;body=Talk%20title%3A%0A%0AWhat%20I%20would%20cover%3A%0A%0AAbout%20me%3A">Email a talk proposal</a>
+      </div>
+      <div class="panel">
+        <h3>Events</h3>
+        <p>The group commits to at least one event every two calendar years. Event dates, venue, and registration details will be announced on this page once they are confirmed.</p>
+        <p>Want to be told when the first event is announced? Write to the organizer and ask to be kept in the loop.</p>
+        <a class="btn btn-ghost" href="mailto:pranavshindeji5001@gmail.com?subject=Keep%20me%20posted%20%E2%80%94%20PostgreSQL%20Yavatmal%20User%20Group">Keep me posted</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="conduct" class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Code of Conduct</h2></div>
+    <p class="sec-intro">This group follows the PostgreSQL Code of Conduct. Everyone who takes part — attendees, speakers, organizers, and sponsors — is expected to treat others with respect and to help keep the group welcoming and harassment-free.</p>
+    <div class="panel">
+      <h3>Our commitment</h3>
+      <p>We follow the PostgreSQL Code of Conduct at all group activities, in person and online. Behaviour that violates it — including harassment, discrimination, or intimidation of any participant — will not be tolerated, and the organizers may take any action they deem appropriate, including removing a participant from an event.</p>
+      <p>If you experience or witness behaviour that concerns you, please contact an organizer listed above. Reports will be handled discreetly.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="sponsors" class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Sponsors</h2></div>
+    <p class="sec-intro">In the interest of transparency, all sponsors of this group are disclosed on this page.</p>
+    <div class="panel">
+      <div class="sponsor-state"><span class="dot" aria-hidden="true"></span>Current sponsors: none</div>
+      <p>The PostgreSQL Yavatmal User Group currently has no sponsors. If sponsorship is accepted in future, the sponsor will be named here.</p>
+      <p>Interested in supporting the group — for example with a venue or refreshments for an event? Get in touch with the organizer.</p>
+      <a class="btn btn-ghost" href="mailto:pranavshindeji5001@gmail.com?subject=Sponsorship%20%E2%80%94%20PostgreSQL%20Yavatmal%20User%20Group">Ask about sponsoring</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="foot-brand">PostgreSQL Yavatmal User Group</p>
+      <p>A proposed public user group in Yavatmal, Maharashtra, India, focused on PostgreSQL and related technology. Open to anyone; talk proposals welcome.</p>
+    </div>
+    <p>Organized by Pranav Shinde, Tushar Dagwar &amp; Purvesh Upasani.<br>
+    Contact: <a href="mailto:pranavshindeji5001@gmail.com">pranavshindeji5001@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer=null;
+  function show(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy');
+      function done(){show('Copied '+text);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,function(){show(text);});
+      }else{
+        var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+        ta.select();try{document.execCommand('copy');done();}catch(e){show(text);}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
